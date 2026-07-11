@@ -138,9 +138,7 @@ async def chat_react_stream(req: ChatRequest):
         try:
             for event in agent.run(requirement):
                 etype = event[0]
-                if etype == "step_start":
-                    yield f"data: {json.dumps({'type': 'step', 'step': event[1]})}\n\n"
-                elif etype == "thought":
+                if etype == "thought":
                     yield f"data: {json.dumps({'type': 'thought', 'text': event[1]}, ensure_ascii=False)}\n\n"
                 elif etype == "action":
                     yield f"data: {json.dumps({'type': 'action', 'tool': event[1], 'arg': event[2]}, ensure_ascii=False)}\n\n"
@@ -148,16 +146,28 @@ async def chat_react_stream(req: ChatRequest):
                     yield f"data: {json.dumps({'type': 'observation', 'text': event[1][:2000]}, ensure_ascii=False)}\n\n"
                 elif etype == "final":
                     full_answer = event[1]
-                    yield f"data: {json.dumps({'type': 'final', 'text': event[1]}, ensure_ascii=False)}\n\n"
                 elif etype == "error":
-                    yield f"data: {json.dumps({'type': 'error', 'text': event[1]})}\n\n"
+                    pass  # will fall through to direct LLM below
+                elif etype == "step_start":
+                    pass  # ignore step events
+        except Exception:
+            pass  # any exception → fall through to direct LLM
 
-            if full_answer:
-                history.append({"role": "user", "content": req.message})
-                history.append({"role": "assistant", "content": full_answer})
-                sessions[req.session_id] = history
-            yield f"data: {json.dumps({'type': 'done'})}\n\n"
-        except Exception as ex:
-            yield f"data: {json.dumps({'type': 'error', 'text': str(ex)})}\n\n"
+        # Fallback: if ReAct failed to produce answer, use direct LLM
+        if not full_answer:
+            try:
+                system = _build_system_prompt(req.message)
+                messages = [{"role": "system", "content": system}]
+                messages.extend(history[-MAX_HISTORY:])
+                messages.append({"role": "user", "content": req.message})
+                full_answer = llm.chat_with_messages(messages)
+            except Exception:
+                full_answer = "抱歉，出了点问题，请稍后再试。"
+
+        yield f"data: {json.dumps({'type': 'final', 'text': full_answer}, ensure_ascii=False)}\n\n"
+        history.append({"role": "user", "content": req.message})
+        history.append({"role": "assistant", "content": full_answer})
+        sessions[req.session_id] = history
+        yield f"data: {json.dumps({'type': 'done'})}\n\n"
 
     return StreamingResponse(generate(), media_type="text/event-stream")
