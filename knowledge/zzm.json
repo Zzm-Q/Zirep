@@ -1,0 +1,53 @@
+{
+  "name": "周智明",
+  "title": "全栈开发 / AI Agent 开发者",
+  "school": "江西财经大学",
+  "skills": [
+    "Java", "Spring Boot 3", "MyBatis-Plus",
+    "React 19", "Vue 3", "TypeScript",
+    "Express 4", "Prisma ORM",
+    "Python", "PyQt5",
+    "MySQL", "Redis", "SQLite", "PostgreSQL",
+    "Docker", "Nginx", "阿里云 ECS", "PM2",
+    "ReAct 引擎", "工具调用", "LLM 集成",
+    "DeepSeek API", "Kimi Vision",
+    "Claude Code", "Cursor", "GitHub Copilot"
+  ],
+  "projects": [
+    {
+      "name": "Greenly 智能植物养护系统",
+      "desc": "一人全栈开发的 AI 植物养护应用。React 19 + TypeScript + Express + Prisma，16 张表，50+ API。集成 DeepSeek Chat 和 Kimi Vision 双 AI 模型，支持论坛社区、设备管理、养护任务、签到成就、会员方案",
+      "url": "http://121.196.236.128:8080",
+      "tech": ["React 19", "TypeScript", "Express", "Prisma", "DeepSeek API", "Kimi Vision"]
+    },
+    {
+      "name": "Z-Agent",
+      "desc": "自研四层 AI Agent 架构桌面助手。纯 Python 实现 ReAct 循环引擎、动态模式加载、PyQt5 桌面客户端。支持代码生成和表格处理双模式",
+      "url": "https://github.com/Zzm-Q/Z-agent",
+      "tech": ["Python", "PyQt5", "ReAct", "pandas"]
+    },
+    {
+      "name": "成绩管理系统",
+      "desc": "Spring Boot 3 + Vue 3 全栈管理系统。RBAC 三级权限 + JWT，7 张表，30+ API。阿里云 ECS 部署，服务 330+ 学生 / 4205 条成绩记录",
+      "url": "http://121.196.236.128",
+      "tech": ["Java", "Spring Boot 3", "Vue 3", "MySQL", "Docker"]
+    },
+    {
+      "name": "校园二手交易平台",
+      "desc": "Spring Boot 2.7 + Vue 3 全栈二手交易系统。MySQL 8 全文索引搜索、JWT+Redis 改密踢人、留言树内存组装防 N+1、OSS 本地/云切换",
+      "url": "http://121.196.236.128:8082",
+      "tech": ["Java", "Spring Boot", "Vue 3", "全文索引", "Redis"]
+    }
+  ],
+  "contact": {
+    "github": "https://github.com/Zzm-Q",
+    "website": "http://121.196.236.128",
+    "email": "2176404170@qq.com"
+  },
+  "highlights": [
+    "一台 2核4G 阿里云 ECS 跑了 5 个完整服务（含 MySQL + Redis）",
+    "Greenly 为一人全栈项目，16 张表、50+ API、双 AI 模型集成",
+    "Z-Agent 自研 ReAct 循环引擎，从零实现 Agent 架构",
+    "熟练使用 Claude Code / Cursor 进行 AI 辅助开发"
+  ]
+}

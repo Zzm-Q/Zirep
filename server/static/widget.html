@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>周智明 | 全栈开发 · AI Agent</title>
+<meta name="description" content="周智明个人主页 — 全栈开发者 & AI Agent 构建者。4 个上线项目，自研 ReAct 引擎，Greenly / Z-Agent / 成绩管理系统。">
+<meta property="og:title" content="周智明 | 全栈开发 · AI Agent">
+<meta property="og:description" content="全栈开发者 & AI Agent 构建者。独立完成 4 个项目并部署上线，自研 ReAct 循环引擎。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="http://121.196.236.128">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='12' r='8' fill='%23111'/%3E%3Cellipse cx='16' cy='28' rx='12' ry='5' fill='%23111'/%3E%3C/svg%3E">
+<style>
+/* ====== Reset & Base ====== */
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", "PingFang SC", sans-serif;
+  background: linear-gradient(180deg, #f8f8f8 0%, #f0efed 50%, #eae8e5 100%);
+  color: #1a1a1a; min-height: 100vh; line-height: 1.7;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+
+/* ====== Particles Canvas ====== */
+#particles {
+  position: fixed; top:0; left:0; width:100%; height:100%;
+  z-index:0; pointer-events:none;
+}
+
+/* ====== Nav ====== */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index: 100;
+  background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid #e5e5e5;
+  padding: 0 40px; display: flex; align-items: center; gap: 12px;
+  height: 56px;
+}
+nav .logo { font-size: 20px; font-weight: 700; color: #111; letter-spacing: 1px; }
+nav .links { display: flex; gap: 28px; list-style: none; margin-left: auto; }
+nav .links a { color: #999; text-decoration: none; font-size: 14px; transition: color 0.3s, font-weight 0.3s; position: relative; }
+nav .links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px;
+  background: #111; transition: width 0.3s;
+}
+nav .links a:hover { color: #555; }
+nav .links a.active { color: #111; font-weight: 600; }
+nav .links a.active::after { width: 100%; }
+
+/* ====== Sections ====== */
+section { max-width: 960px; margin: 0 auto; padding: 80px 32px; position: relative; z-index: 1; }
+section:nth-child(odd) { background: #faf8f6; }
+section:nth-child(even) { background: #fff; box-shadow: 0 1px 0 rgba(0,0,0,0.04), 0 -1px 0 rgba(0,0,0,0.04); }
+
+/* ====== Scroll Reveal ====== */
+.reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.revealed { opacity: 1; transform: translateY(0); }
+
+/* Hero */
+.hero { text-align: center; padding-top: 120px; }
+.hero .avatar {
+  width: 120px; height: 120px; border-radius: 50%;
+  border: 3px solid #111; margin-bottom: 24px;
+  opacity: 0; transform: scale(0.9);
+  animation: avatarIn 0.6s ease forwards;
+}
+@keyframes avatarIn { to { opacity:1; transform:scale(1); } }
+.hero h1 { font-size: 40px; font-weight: 700; color: #111; margin-bottom: 8px; letter-spacing: -0.5px; }
+.hero h1 span { color: #555; font-weight: 400; }
+.hero .subtitle { font-size: 18px; color: #666; margin-bottom: 20px; font-weight: 400; min-height: 28px; }
+.hero .subtitle .cursor {
+  display: inline-block; width:2px; height:20px; background:#111; margin-left:2px;
+  vertical-align: text-bottom; animation: blink 0.8s infinite;
+}
+@keyframes blink { 0%,50% { opacity:1; } 51%,100% { opacity:0; } }
+.hero .badges { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.hero .badge {
+  background: #fff; border: 1px solid #ccc; color: #444;
+  padding: 5px 16px; border-radius: 20px; font-size: 13px;
+  transition: border-color 0.2s, color 0.2s, transform 0.2s;
+  opacity: 0; transform: translateY(10px);
+}
+.hero .badge.show { opacity: 1; transform: translateY(0); }
+.hero .badge:hover { border-color: #111; color: #111; }
+.hero-cta { margin-top: 28px; color: #999; font-size: 15px; animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { opacity:0.6; } 50% { opacity:1; } }
+body.dark .hero-cta { color: #777; }
+
+/* Section titles */
+h2 { font-size: 32px; text-align: center; margin-bottom: 48px; color: #111; position: relative; font-weight: 700; }
+h2::after {
+  content: ''; display: block; width: 48px; height: 2px; background: #111;
+  margin: 14px auto 0;
+}
+
+/* About */
+.about p { max-width: 700px; margin: 0 auto; text-align: center; font-size: 16px; color: #555; }
+.about p strong { color: #111; }
+
+/* Skills */
+.skills-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px; max-width: 840px; margin: 0 auto;
+}
+.skill-card {
+  background: #fff; padding: 24px 20px; border-radius: 10px;
+  border: 1px solid #e8e5e0; border-left: 3px solid #111;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.skill-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+.skill-card h3 { font-size: 15px; color: #111; margin-bottom: 10px; font-weight: 700; }
+.skill-card p { font-size: 13px; color: #666; line-height: 1.9; }
+
+/* Projects */
+.projects { display: flex; flex-direction: column; gap: 16px; max-width: 750px; margin: 0 auto; }
+a.project-card, .project-card {
+  display: block; text-decoration: none; color: inherit;
+  background: #fff; padding: 36px; border-radius: 12px;
+  border: 1px solid #e8e5e0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+a.project-card:hover, .project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+}
+.project-card h3 { font-size: 21px; color: #111; margin-bottom: 14px; font-weight: 700; }
+.project-card .tech { display: flex; gap: 6px; flex-wrap: wrap; margin: 14px 0; }
+.project-card .tech span {
+  background: #f5f5f5; color: #555; padding: 3px 12px;
+  border-radius: 4px; font-size: 12px; font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+.project-card:hover .tech span { background: #eee; }
+.project-card p { color: #666; font-size: 14px; line-height: 1.8; }
+.project-card .meta { font-size: 12px; color: #aaa; margin-top: 12px; }
+
+/* Project stats */
+.project-stats { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; padding-top: 12px; border-top: 1px solid #f0f0f0; }
+.project-stat { text-align: center; }
+.project-stat .stat-num { font-size: 22px; font-weight: 700; color: #111; line-height: 1.2; }
+.project-stat .stat-label { font-size: 11px; color: #999; margin-top: 2px; }
+
+/* Guestbook */
+.guestbook { max-width: 600px; margin: 0 auto; }
+.guestbook-intro { text-align: center; color: #888; font-size: 14px; margin-bottom: 28px; line-height: 1.8; }
+.guestbook-form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 32px; }
+.guestbook-form .form-row { display: flex; gap: 10px; }
+.guestbook-form input {
+  flex: 1; padding: 12px 14px; border: 1px solid #e5e5e5; border-radius: 8px;
+  font-size: 14px; outline: none; background: #fafafa; font-family: inherit;
+  transition: border-color 0.2s;
+}
+.guestbook-form input:focus { border-color: #111; }
+.guestbook-form textarea {
+  padding: 12px 14px; border: 1px solid #e5e5e5; border-radius: 8px;
+  font-size: 14px; outline: none; background: #fafafa; font-family: inherit; resize: vertical;
+  transition: border-color 0.2s;
+}
+.guestbook-form textarea:focus { border-color: #111; }
+.guestbook-form button {
+  padding: 10px 24px; background: #111; color: #fff; border: none;
+  border-radius: 8px; font-size: 14px; cursor: pointer; font-weight: 600; white-space: nowrap;
+  transition: background 0.2s, transform 0.15s;
+}
+.guestbook-form button:hover { background: #333; }
+.guestbook-form button:disabled { background: #ccc; cursor: not-allowed; }
+
+.guestbook-list { display: flex; flex-direction: column; gap: 12px; }
+.guestbook-item {
+  background: #fff; border: 1px solid #eee; border-radius: 8px; padding: 16px 20px;
+  animation: fadeUp 0.4s ease;
+}
+@keyframes fadeUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+.guestbook-item .gb-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.guestbook-item .gb-name { font-size: 14px; font-weight: 600; color: #111; }
+.guestbook-item .gb-time { font-size: 12px; color: #bbb; }
+.guestbook-item .gb-content { font-size: 14px; color: #555; line-height: 1.7; }
+.guestbook-empty { text-align: center; color: #ccc; font-size: 14px; padding: 24px 0; }
+
+/* Contact (old) — kept for footer use */
+.contact-links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.contact-links a {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 12px 28px; background: #111; color: #fff;
+  border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 15px;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+.contact-links a:hover { background: #333; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
+
+/* Footer */
+footer { text-align: center; padding: 28px 24px; color: #bbb; font-size: 12px; border-top: 1px solid #eee; position: relative; z-index: 1; }
+.footer-links { display: flex; gap: 6px; justify-content: center; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
+.footer-links a { color: #888; text-decoration: none; font-size: 13px; transition: color 0.2s; }
+.footer-links a:hover { color: #111; }
+.footer-links span { color: #ddd; font-size: 10px; }
+
+/* ====== Pet ====== */
+#petContainer {
+  position: fixed; top: 70px; left: 20px; z-index: 9999;
+  display: flex; flex-direction: column; align-items: center;
+  user-select: none; width: 100px;
+  cursor: grab; transition: none;
+}
+#petContainer.dragging { cursor: grabbing; }
+#petGif { width: 100px; height: 100px; border-radius: 12px; pointer-events: none; image-rendering: auto; }
+
+.pet-bubble {
+  position: absolute; top: -42px; left: 50%; transform: translateX(-50%);
+  background: #111; color: #fff; padding: 6px 14px;
+  border-radius: 10px; font-size: 11px; white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  animation: bubbleFloat 8s infinite;
+  opacity: 0;
+}
+.pet-bubble::after {
+  content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+  border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 5px solid #111;
+}
+@keyframes bubbleFloat {
+  0%   { opacity:0; transform: translateX(-50%) translateY(-4px); }
+  10%  { opacity:1; transform: translateX(-50%) translateY(0); }
+  28%  { opacity:1; transform: translateX(-50%) translateY(0); }
+  32%  { opacity:0; transform: translateX(-50%) translateY(4px); }
+  100% { opacity:0; }
+}
+
+/* ====== Chat Panel ====== */
+#chatPanel {
+  display: none; position: fixed; top: 70px; left: 140px; z-index: 9998;
+  width: 380px; height: 480px; background: #fafafa; border-radius: 16px;
+  flex-direction: column; box-shadow: 0 8px 32px rgba(0,0,0,0.10);
+  overflow: hidden; border: 1px solid #e5e5e5;
+}
+#chatPanel.open { display: flex; }
+.chat-header {
+  background: #fff; color: #111; padding: 12px 16px; font-size: 14px; font-weight: 600;
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid #eee;
+}
+.chat-header button { background: none; border: none; color: #999; font-size: 18px; cursor: pointer; transition: color 0.15s; }
+.chat-header button:hover { color: #111; }
+.chat-messages { flex: 1; overflow-y: auto; padding: 14px 12px; display: flex; flex-direction: column; gap: 10px; background: #fafafa; }
+
+/* Bubble messages */
+.msg {
+  max-width: 82%; padding: 10px 15px; line-height: 1.55; font-size: 13px; word-break: break-word;
+  position: relative;
+  animation: bubbleIn 0.35s cubic-bezier(0.21, 1.02, 0.55, 1.2);
+}
+@keyframes bubbleIn {
+  0%   { opacity:0; transform: translateY(14px) scale(0.92); }
+  100% { opacity:1; transform: translateY(0) scale(1); }
+}
+.msg.user {
+  align-self: flex-end; background: #111; color: #fff;
+  border-radius: 18px 18px 4px 18px;
+}
+.msg.agent {
+  align-self: flex-start; background: #fff; color: #333;
+  border: 1px solid #e8e8e8; border-radius: 18px 18px 18px 4px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.chat-input { display: flex; padding: 10px 12px; border-top: 1px solid #eee; background: #fff; gap: 8px; }
+.chat-input input { flex:1; padding:10px 14px; border:1px solid #e5e5e5; border-radius:20px; font-size:14px; outline:none; background:#fafafa; transition: border-color 0.2s; }
+.chat-input input:focus { border-color: #111; }
+.chat-input button { padding:8px 18px; background:#111; color:#fff; border:none; border-radius:20px; font-size:14px; cursor:pointer; font-weight:600; transition: all 0.2s; }
+.chat-input button:hover { background:#333; transform: scale(1.03); }
+.chat-input button:disabled { background:#ccc; cursor:not-allowed; transform:none; }
+.loading { color:#aaa; font-size:11px; padding:4px 12px; font-style:italic; }
+
+/* Quick replies */
+.quick-replies { display: flex; gap: 6px; padding: 10px 12px; flex-wrap: wrap; background: #fff; border-top: 1px solid #eee; }
+.quick-replies button {
+  padding: 7px 15px; background: #f5f5f5; border: 1px solid #e5e5e5; border-radius: 18px;
+  font-size: 12px; color: #555; cursor: pointer; font-family: inherit; white-space: nowrap;
+  transition: all 0.2s;
+  animation: bubbleIn 0.35s cubic-bezier(0.21, 1.02, 0.55, 1.2);
+}
+.quick-replies button:hover { background: #111; color: #fff; border-color: #111; }
+
+/* ReAct thinking steps */
+.think-block {
+ 
+  margin: 0 0 0 8px; padding: 8px 12px; background: #fff;
+  border-radius: 14px; border: 1px solid #eee;
+  animation: bubbleIn 0.35s cubic-bezier(0.21, 1.02, 0.55, 1.2);
+}
+.think-step { padding: 2px 0; font-size: 12px; line-height: 1.6; }
+.think-step.thought { color: #999; font-style: italic; }
+.think-step.action { color: #444; }
+.think-step.action code {
+  font-family: "SF Mono", "Consolas", monospace; font-size: 11px;
+  background: #f0f0f0; padding: 2px 7px; border-radius: 4px; color: #333;
+}
+.think-step.observation { color: #777; cursor: pointer; user-select: none; }
+.think-step.observation .obs-label { border-bottom: 1px dotted #ccc; }
+.think-step.observation .obs-body {
+  display: none; margin-top: 4px; padding: 8px 10px; background: #f5f5f5;
+  border-radius: 8px; font-size: 11px; max-height: 100px; overflow-y: auto;
+  white-space: pre-wrap; color: #666; font-style: normal; line-height: 1.5;
+}
+.think-step.observation.open .obs-body { display: block; }
+.think-step.observation.open .obs-label { border-bottom: none; }
+
+.msg.agent.streaming::after {
+  content: '|'; display: inline; animation: blink 0.8s infinite; color: #111; margin-left: 1px;
+}
+
+/* ====== Responsive ====== */
+@media (max-width: 768px) {
+  nav { padding: 0 12px; height: 48px; }
+  nav .logo { font-size: 16px; }
+  nav .links { gap: 10px; }
+  nav .links a { font-size: 12px; }
+  #darkToggle { font-size: 12px; padding: 2px 8px; }
+  .hero { padding-top: 80px; }
+  .hero h1 { font-size: 26px; }
+  .hero .subtitle { font-size: 15px; }
+  .hero .badge { font-size: 11px; padding: 3px 10px; }
+  h2 { font-size: 24px; margin-bottom: 32px; }
+  section { padding: 50px 14px; }
+  .skills-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  .skill-card { padding: 16px 14px; }
+  .project-card, a.project-card { padding: 20px; }
+  .project-stats { gap: 10px; }
+  .project-stat .stat-num { font-size: 18px; }
+  .project-stat .stat-label { font-size: 10px; }
+  #petContainer { top: auto; bottom: 8px; left: 4px; width: 60px; }
+  #petGif { width: 60px; height: 60px; }
+  .pet-bubble { top: -32px; font-size: 10px; padding: 3px 8px; }
+  #chatPanel { top: 0; left: 0; width: 100vw; height: 100vh; border-radius: 0; border: none; }
+  .chat-messages { padding: 10px 8px; }
+  .msg { font-size: 14px; max-width: 88%; }
+  .guestbook-form .form-row { flex-direction: column; }
+}
+
+/* ====== Dark Mode ====== */
+body.dark { background: linear-gradient(180deg, #1a1a1a 0%, #1e1e1e 50%, #222 100%); color: #ccc; }
+body.dark section:nth-child(odd) { background: #1e1e1e; }
+body.dark section:nth-child(even) { background: #222; box-shadow: 0 1px 0 rgba(255,255,255,0.02), 0 -1px 0 rgba(255,255,255,0.02); }
+body.dark nav { background: rgba(26,26,26,0.92); border-color: #333; }
+body.dark #darkToggle { border-color: #555; color: #aaa; }
+body.dark nav .logo { color: #eee; }
+body.dark nav .links a { color: #888; }
+body.dark nav .links a:hover { color: #ddd; }
+body.dark nav .links a.active { color: #eee; }
+body.dark nav .links a::after { background: #eee; }
+body.dark section:nth-child(even) { background: #222; }
+body.dark .hero h1 { color: #eee; }
+body.dark .hero h1 span { color: #999; }
+body.dark .hero .subtitle { color: #aaa; }
+body.dark .hero .badge { background: #2a2a2a; border-color: #444; color: #bbb; }
+body.dark .hero .badge:hover { border-color: #eee; color: #eee; }
+body.dark .hero .avatar { border-color: #eee; }
+body.dark h2 { color: #eee; }
+body.dark h2::after { background: #eee; }
+body.dark .about p { color: #aaa; }
+body.dark .about p strong { color: #eee; }
+body.dark .skill-card { background: #2a2a2a; border-color: #333; border-left-color: #eee; box-shadow: 0 2px 6px rgba(0,0,0,0.3); }
+body.dark .skill-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+body.dark .skill-card h3 { color: #eee; }
+body.dark .skill-card p { color: #999; }
+body.dark a.project-card, body.dark .project-card { background: #2a2a2a; border-color: #333; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+body.dark a.project-card:hover, body.dark .project-card:hover { border-color: #555; box-shadow: 0 12px 32px rgba(0,0,0,0.4); }
+body.dark .project-card h3 { color: #eee; }
+body.dark .project-card p { color: #aaa; }
+body.dark .project-card .tech span { background: #333; color: #bbb; }
+body.dark .project-card:hover .tech span { background: #3a3a3a; }
+body.dark .project-stats { border-color: #333; }
+body.dark .project-stat .stat-num { color: #eee; }
+body.dark .project-stat .stat-label { color: #888; }
+body.dark .guestbook-form input, body.dark .guestbook-form textarea { background: #2a2a2a; border-color: #444; color: #ccc; }
+body.dark .guestbook-form input:focus, body.dark .guestbook-form textarea:focus { border-color: #eee; }
+body.dark .guestbook-item { background: #2a2a2a; border-color: #333; }
+body.dark .guestbook-item .gb-name { color: #eee; }
+body.dark .guestbook-item .gb-content { color: #aaa; }
+body.dark footer { border-color: #333; color: #666; }
+body.dark .footer-links a { color: #888; }
+body.dark .footer-links a:hover { color: #eee; }
+body.dark #chatPanel { background: #222; border-color: #333; box-shadow: 0 8px 32px rgba(0,0,0,0.5); }
+body.dark .chat-header { background: #2a2a2a; color: #eee; border-color: #333; }
+body.dark .chat-messages { background: #222; }
+body.dark .msg.agent { background: #2a2a2a; color: #ccc; border-color: #333; }
+body.dark .msg.user { background: #eee; color: #111; }
+body.dark .chat-input { background: #2a2a2a; border-color: #333; }
+body.dark .chat-input input { background: #222; border-color: #444; color: #ccc; }
+body.dark .chat-input input:focus { border-color: #eee; }
+body.dark .quick-replies { background: #2a2a2a; border-color: #333; }
+body.dark .quick-replies button { background: #333; border-color: #444; color: #bbb; }
+body.dark .quick-replies button:hover { background: #eee; color: #111; border-color: #eee; }
+body.dark .think-block { background: #2a2a2a; border-color: #333; }
+body.dark .think-step.thought { color: #888; }
+body.dark .think-step.action code { background: #333; color: #ccc; }
+body.dark .think-step.observation .obs-body { background: #333; color: #aaa; }
+body.dark .pet-bubble { background: #eee; color: #111; }
+body.dark .pet-bubble::after { border-top-color: #eee; }
+body.dark .guestbook-empty { color: #555; }
+body.dark .msg.agent.streaming::after { color: #eee; }
+body.dark #petGif { filter: brightness(0.9); }
+</style>
+</head>
+<body>
+
+<!-- Particles Background -->
+<canvas id="particles"></canvas>
+
+<!-- Navigation -->
+<nav>
+  <div class="logo">Zzm</div>
+  <ul class="links">
+    <li><a href="#about" data-section="about">关于</a></li>
+    <li><a href="#skills" data-section="skills">技能</a></li>
+    <li><a href="#projects" data-section="projects">项目</a></li>
+    <li><a href="#contact" data-section="contact">留言</a></li>
+  </ul>
+  <button id="darkToggle" onclick="toggleDark()" title="切换暗色模式" style="background:none;border:1px solid #ccc;border-radius:16px;padding:4px 10px;cursor:pointer;font-size:14px;color:#666;">🌙</button>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <img class="avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='40' r='25' fill='%23111'/%3E%3Cellipse cx='50' cy='85' rx='35' ry='15' fill='%23ccc'/%3E%3C/svg%3E" alt="avatar">
+  <h1>周智明 <span>·</span> <span>Zzm</span></h1>
+  <p class="subtitle" id="typingTarget"></p>
+  <div class="badges" id="badgeRow">
+    <span class="badge">Java & Spring Boot</span>
+    <span class="badge">React 19</span>
+    <span class="badge">Vue 3</span>
+    <span class="badge">TypeScript</span>
+    <span class="badge">AI Agent</span>
+    <span class="badge">DeepSeek / Kimi API</span>
+  </div>
+  <p class="hero-cta reveal">点击左边那只猫，她会替我回答任何问题</p>
+</section>
+
+<!-- About -->
+<section id="about">
+  <h2 class="reveal">关于我</h2>
+  <div class="about reveal">
+    <p>
+      全栈开发者 & AI Agent 构建者。独立完成 <strong>4 个完整项目</strong>并全部部署上线，
+      涵盖 Spring Boot 后端、React / Vue 前端、AI Agent 架构三大方向。
+      一台 2核4G 阿里云 ECS 跑了全部服务——从数据库设计到 Nginx 反代一条龙。
+    </p>
+    <br>
+    <p>
+      求职方向：<strong>AI Engineer 实习生</strong><br>
+      地点：可远程 / 深圳 / 南昌<br>
+      邮箱：2176404170@qq.com
+    </p>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <h2 class="reveal">技能</h2>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <h3>后端开发</h3>
+      <p>Java · Spring Boot 3 · Express 4 · MyBatis-Plus · Prisma ORM · JWT 鉴权 · RESTful API</p>
+    </div>
+    <div class="skill-card reveal">
+      <h3>前端开发</h3>
+      <p>React 19 · Vue 3 · TypeScript · Vite · Element Plus · React Vant · Zustand · Pinia</p>
+    </div>
+    <div class="skill-card reveal">
+      <h3>数据库 & 运维</h3>
+      <p>MySQL · Redis · SQLite · PostgreSQL · Docker · Nginx · 阿里云 ECS · PM2</p>
+    </div>
+    <div class="skill-card reveal">
+      <h3>AI Agent 开发</h3>
+      <p>ReAct 循环引擎 · 工具调用 · LLM 集成 · DeepSeek API · Kimi Vision · Prompt 工程 · MCP</p>
+    </div>
+    <div class="skill-card reveal">
+      <h3>AI 编程工具</h3>
+      <p>Claude Code · Cursor · GitHub Copilot · Vibe Coding · SDD · Spec-Kit · OpenSpec</p>
+    </div>
+    <div class="skill-card reveal">
+      <h3>工程化能力</h3>
+      <p>独立部署 5 个服务 · 全栈架构设计 · 全文索引优化 · JWT+Redis 鉴权 · SQL 调优</p>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+  <h2 class="reveal">项目</h2>
+  <div class="projects">
+
+    <a class="project-card reveal" href="http://121.196.236.128:8080" target="_blank">
+      <h3>Greenly 智能植物养护系统</h3>
+      <p>一人全栈开发的 AI 植物养护应用。React 19 + TypeScript + Express 4 + Prisma ORM，16 张数据表，50+ RESTful API。集成 DeepSeek Chat（流式对话）和 Kimi Vision（植物图片识别）双 AI 模型，支持论坛社区、设备管理、养护任务、签到成就、会员方案等完整功能模块。</p>
+      <div class="tech"><span>React 19</span><span>TypeScript</span><span>Express</span><span>Prisma</span><span>DeepSeek API</span><span>Kimi Vision</span><span>Zustand</span></div>
+      <div class="project-stats">
+        <div class="project-stat"><div class="stat-num" data-target="16">0</div><div class="stat-label">数据表</div></div>
+        <div class="project-stat"><div class="stat-num" data-target="52">0</div><div class="stat-label">API 端点</div></div>
+        <div class="project-stat"><div class="stat-num" data-target="2">0</div><div class="stat-label">AI 模型</div></div>
+        <div class="project-stat"><div class="stat-num" data-target="387">0</div><div class="stat-label">运行天数</div></div>
+      </div>
+    </a>
+
+    <a class="project-card reveal" href="https://github.com/Zzm-Q/Z-agent" target="_blank">
+      <h3>Z-Agent 桌面 AI 助手</h3>
+      <p>自研四层 AI Agent 架构桌面助手。纯 Python 实现 ReAct 循环引擎、动态模式加载、PyQt5 桌面客户端。支持代码生成和表格处理双模式，拖拽 Excel 文件即可对话分析，PyInstaller 打包为独立 exe。</p>
+      <div class="tech"><span>Python</span><span>PyQt5</span><span>ReAct 引擎</span><span>pandas</span><span>PyInstaller</span></div>
+      <div class="project-stats">
+        <div class="project-stat"><div class="stat-num" data-target="4">0</div><div class="stat-label">架构层级</div></div>
+        <div class="project-stat"><div class="stat-num" data-target="11">0</div><div class="stat-label">内置工具</div></div>
+        <div class="project-stat"><div class="stat-num" data-target="2">0</div><div class="stat-label">工作模式</div></div>
+        <div class="project-stat"><div class="stat-num" data-target="0">自研</div><div class="stat-label">ReAct 引擎</div></div>
+      </div>
+    </a>
+
+    <a class="project-card reveal" href="http://121.196.236.128" target="_blank">
+      <h3>成绩管理系统</h3>
+      <p>Spring Boot 3 + Vue 3 全栈管理系统。RBAC 三级权限 + JWT 认证，7 张 MySQL 表，30+ RESTful API。部署于阿里云 ECS，已服务 330+ 学生，累计 4205 条成绩记录。</p>
+      <div class="tech"><span>Java</span><span>Spring Boot 3</span><span>Vue 3</span><span>MySQL</span><span>Nginx</span><span>Docker</span></div>
+      <div class="project-stats">
+        <div class="project-stat"><div class="stat-num" data-target="330">0</div><div class="stat-label">服务用户</div></div>
+        <div class="project-stat"><div class="stat-num" data-target="4205">0</div><div class="stat-label">成绩记录</div></div>
+        <div class="project-stat"><div class="stat-num" data-target="7">0</div><div class="stat-label">数据表</div></div>
+        <div class="project-stat"><div class="stat-num" data-target="3">0</div><div class="stat-label">权限等级</div></div>
+      </div>
+    </a>
+
+    <a class="project-card reveal" href="http://121.196.236.128:8082" target="_blank">
+      <h3>校园二手交易平台</h3>
+      <p>Spring Boot 2.7 + MyBatis-Plus + Vue 3 全栈二手交易系统。MySQL 8 全文索引搜索、JWT + Redis Token 版本号鉴权（改密踢人）、留言树内存组装（一次 SQL 防 N+1）、OSS 接口抽象支持本地/阿里云切换。</p>
+      <div class="tech"><span>Java</span><span>Spring Boot</span><span>Vue 3</span><span>MySQL 8</span><span>全文索引</span><span>Redis</span></div>
+      <div class="project-stats">
+        <div class="project-stat"><div class="stat-num" data-target="4">0</div><div class="stat-label">数据表</div></div>
+        <div class="project-stat"><div class="stat-num" data-target="18">0</div><div class="stat-label">API 端点</div></div>
+        <div class="project-stat"><div class="stat-num" data-target="1">0</div><div class="stat-label">SQL 防 N+1</div></div>
+        <div class="project-stat"><div class="stat-num" data-target="2">0</div><div class="stat-label">存储策略</div></div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- Guestbook -->
+<section id="contact">
+  <h2 class="reveal">留言</h2>
+  <div class="guestbook reveal">
+    <p class="guestbook-intro">如果我的作品对你有所启发，或者有任何建议，欢迎留言告诉我，每一条反馈都是我前进的动力。</p>
+    <form id="guestbookForm" class="guestbook-form">
+      <div class="form-row">
+        <input name="name" placeholder="你的称呼（选填）" maxlength="32" autocomplete="off">
+        <button type="submit">发送留言</button>
+      </div>
+      <textarea name="content" placeholder="写下你想说的话..." maxlength="500" rows="3" required></textarea>
+    </form>
+    <div class="guestbook-list" id="guestbookList"></div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-links">
+    <a href="https://github.com/Zzm-Q" target="_blank">GitHub</a>
+    <span>·</span>
+    <a href="mailto:2176404170@qq.com">2176404170@qq.com</a>
+    <span>·</span>
+    <a href="http://121.196.236.128" target="_blank">个人主页</a>
+  </div>
+  © 2026 周智明 · 用热爱和 AI 构建
+</footer>
+
+<!-- Feibi Pet -->
+<div id="petContainer">
+  <div class="pet-bubble" id="petBubble">我是菲比啾比~</div>
+  <img id="petGif" src="assets/gifs/idle.gif" alt="菲比" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2240%22 r=%2225%22 fill=%22%23111%22/%3E%3Cellipse cx=%2250%22 cy=%2285%22 rx=%2235%22 ry=%2215%22 fill=%22%23ccc%22/%3E%3C/svg%3E'">
+</div>
+
+<!-- Chat Panel -->
+<div id="chatPanel">
+  <div class="chat-header">
+    菲比 · AI 助手
+    <button onclick="event.stopPropagation();toggleChat()">✕</button>
+  </div>
+  <div class="chat-messages" id="messages">
+    <div class="msg agent">你好呀！我是菲比~ 想了解周智明的项目、技能，还是随便聊聊？</div>
+  </div>
+  <div class="quick-replies" id="quickReplies">
+    <button onclick="sendQuick('介绍一下你的主人')">介绍一下你的主人</button>
+    <button onclick="sendQuick('他会什么技术？')">他会什么技术？</button>
+    <button onclick="sendQuick('做过哪些项目？')">做过哪些项目？</button>
+    <button onclick="sendQuick('Greenly 是什么？')">Greenly 是什么？</button>
+  </div>
+  <div class="chat-input">
+    <input id="input" placeholder="问我关于主人的事..." onkeydown="if(event.key==='Enter')send()">
+    <button id="sendBtn" onclick="send()">发送</button>
+  </div>
+</div>
+
+<script>
+// ================================================================
+//  0. Dark mode
+// ================================================================
+(function(){
+  const saved = localStorage.getItem('feibi_dark');
+  if (saved === '1' || (!saved && window.matchMedia('(prefers-color-scheme:dark)').matches)) {
+    document.body.classList.add('dark');
+    document.getElementById('darkToggle').textContent = '☀️';
+  }
+})();
+function toggleDark() {
+  const on = document.body.classList.toggle('dark');
+  localStorage.setItem('feibi_dark', on ? '1' : '0');
+  document.getElementById('darkToggle').textContent = on ? '☀️' : '🌙';
+}
+
+// ================================================================
+//  1. Background Particles
+// ================================================================
+(function(){
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let dots = [];
+  const COUNT = 35;
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  for (let i = 0; i < COUNT; i++) {
+    dots.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.5 + 0.5,
+      vx: (Math.random() - 0.5) * 0.15,
+      vy: -Math.random() * 0.3 - 0.1,
+      alpha: Math.random() * 0.18 + 0.06
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let d of dots) {
+      d.x += d.vx;
+      d.y += d.vy;
+      if (d.y < -10) { d.y = canvas.height + 10; d.x = Math.random() * canvas.width; }
+      if (d.x < -10) d.x = canvas.width + 10;
+      if (d.x > canvas.width + 10) d.x = -10;
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(0,0,0,${d.alpha})`;
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ================================================================
+//  2. Hero Typing Effect
+// ================================================================
+(function(){
+  const target = document.getElementById('typingTarget');
+  const text = '全栈开发 / AI Agent 开发者 / 江西财经大学';
+  let i = 0;
+  const cursor = '<span class="cursor"></span>';
+
+  function type() {
+    if (i < text.length) {
+      target.innerHTML = text.slice(0, i + 1) + cursor;
+      i++;
+      setTimeout(type, 70 + Math.random() * 40);
+    } else {
+      target.innerHTML = text; // remove cursor
+      // Reveal badges with stagger
+      const badges = document.querySelectorAll('.hero .badge');
+      badges.forEach((b, j) => {
+        setTimeout(() => b.classList.add('show'), j * 100);
+      });
+    }
+  }
+  target.innerHTML = cursor;
+  setTimeout(type, 400);
+})();
+
+// ================================================================
+//  3. Scroll Reveal +  4. Nav Highlight (shared IntersectionObserver)
+// ================================================================
+(function(){
+  const reveals = document.querySelectorAll('.reveal');
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav .links a');
+
+  // --- Scroll reveal ---
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('revealed');
+        revealObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach(el => revealObserver.observe(el));
+
+  // --- Animated counters ---
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const nums = e.target.querySelectorAll('.stat-num[data-target]');
+      nums.forEach(el => {
+        const target = parseInt(el.getAttribute('data-target'));
+        if (isNaN(target) || el.dataset.done) return;
+        el.dataset.done = '1';
+        const duration = 1200;
+        const start = performance.now();
+        function tick(now) {
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3); // ease-out
+          el.textContent = Math.floor(eased * target).toLocaleString();
+          if (p < 1) requestAnimationFrame(tick);
+          else el.textContent = target.toLocaleString();
+        }
+        requestAnimationFrame(tick);
+      });
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.project-stats').forEach(s => counterObserver.observe(s));
+
+  // --- Nav highlight ---
+  const sectionObserver = new IntersectionObserver((entries) => {
+    // Find the first visible section
+    let activeId = null;
+    entries.forEach(e => { if (e.isIntersecting) activeId = e.target.id; });
+
+    if (activeId) {
+      navLinks.forEach(a => {
+        const isActive = a.getAttribute('data-section') === activeId;
+        a.classList.toggle('active', isActive);
+      });
+    }
+  }, { threshold: 0.3 });
+
+  sections.forEach(s => sectionObserver.observe(s));
+})();
+
+// ================================================================
+//  4. Pet (GIF list — no large PNGs)
+// ================================================================
+const PET_GIFS = ['idle.gif','push.gif','eating.gif','talk.gif','sleep.gif','run.gif'];
+
+// ================================================================
+//  4b. Pet: autonomous movement + drag + chat linkage + nap
+// ================================================================
+(function(){
+  const container = document.getElementById('petContainer');
+  const img = document.getElementById('petGif');
+  const bubble = document.getElementById('petBubble');
+  const SPEED = 60;
+  const MARGIN = 60;
+  const IDLE_MIN = 1500;
+  const IDLE_MAX = 4000;
+  const WALK_MIN = 1200;
+  const WALK_MAX = 3500;
+  const DRAG_THRESHOLD = 5;
+  const NAP_AFTER = 25000;       // 25s idle → nap
+  const NAP_DURATION = 4000;     // 4s nap
+  const REACT_DURATION = 1500;   // drag reaction time
+
+  let state = 'idle';           // 'idle'|'walking'|'dragging'|'chatting'|'napping'|'reacting'
+  let dirX = 1, dirY = 0;
+  let stateTimer = 0;
+  let lastTime = performance.now();
+  let lastInteraction = performance.now();
+  let savedBubbleIdx = 0;       // restore bubble cycle after override
+  let animId;
+
+  function getPos() {
+    return { x: parseFloat(container.style.left) || 20, y: parseFloat(container.style.top) || 70 };
+  }
+  function setPos(x, y) {
+    container.style.left = x + 'px';
+    container.style.top = y + 'px';
+  }
+  setPos(20, 70);
+
+  function setGif(name) {
+    const full = 'assets/gifs/' + name;
+    if (img.src.endsWith(name)) return;
+    img.src = full;
+  }
+
+  function randomDir() {
+    const angle = Math.random() * Math.PI * 2;
+    return { x: Math.cos(angle), y: Math.sin(angle) };
+  }
+
+  function flipTo(dx) {
+    if (dx < -0.01) img.style.transform = 'scaleX(-1)';
+    else if (dx > 0.01) img.style.transform = 'scaleX(1)';
+  }
+
+  function showBubble(text) {
+    bubble.textContent = text;
+    bubble.style.animation = 'none';
+    bubble.offsetHeight;
+    bubble.style.animation = 'bubbleFloat 8s infinite';
+  }
+
+  function touch() { lastInteraction = performance.now(); }
+
+  // ====== Main loop ======
+  function loop(now) {
+    const dt = Math.min(now - lastTime, 100);
+    lastTime = now;
+    const idleSince = now - lastInteraction;
+
+    // --- Dragging: nothing to do ---
+    if (state === 'dragging') { animId = requestAnimationFrame(loop); return; }
+
+    // --- Chatting: hold still, show talk.gif ---
+    if (state === 'chatting') {
+      setGif('talk.gif');
+      img.style.transform = 'scaleX(1)';
+      animId = requestAnimationFrame(loop);
+      return;
+    }
+
+    // --- Reacting (post-drag): hold still briefly ---
+    if (state === 'reacting') {
+      stateTimer -= dt;
+      if (stateTimer <= 0) {
+        state = 'idle';
+        stateTimer = IDLE_MIN + Math.random() * (IDLE_MAX - IDLE_MIN);
+        setGif('idle.gif');
+        // Restore bubble cycle
+        bIdx = savedBubbleIdx;
+        nextBubble();
+      }
+      animId = requestAnimationFrame(loop);
+      return;
+    }
+
+    // --- Napping ---
+    if (state === 'napping') {
+      stateTimer -= dt;
+      if (stateTimer <= 0) {
+        state = 'idle';
+        stateTimer = IDLE_MIN + Math.random() * (IDLE_MAX - IDLE_MIN);
+        setGif('idle.gif');
+        lastInteraction = performance.now();
+        showBubble('睡醒了~');
+        setTimeout(() => nextBubble(), 2000);
+      }
+      animId = requestAnimationFrame(loop);
+      return;
+    }
+
+    // --- Check if should nap ---
+    if (state === 'idle' && idleSince > NAP_AFTER) {
+      state = 'napping';
+      stateTimer = NAP_DURATION;
+      setGif('sleep.gif');
+      img.style.transform = 'scaleX(1)';
+      showBubble('zzZ...');
+      animId = requestAnimationFrame(loop);
+      return;
+    }
+
+    // --- Idle ---
+    if (state === 'idle') {
+      stateTimer -= dt;
+      if (stateTimer <= 0) {
+        const d = randomDir();
+        dirX = d.x; dirY = d.y;
+        flipTo(dirX);
+        setGif('push.gif');
+        state = 'walking';
+        stateTimer = WALK_MIN + Math.random() * (WALK_MAX - WALK_MIN);
+      }
+    }
+
+    // --- Walking ---
+    if (state === 'walking') {
+      stateTimer -= dt;
+      if (stateTimer <= 0) {
+        setGif('idle.gif');
+        img.style.transform = 'scaleX(1)';
+        state = 'idle';
+        stateTimer = IDLE_MIN + Math.random() * (IDLE_MAX - IDLE_MIN);
+      } else {
+        const pos = getPos();
+        const step = SPEED * dt / 1000;
+        let nx = pos.x + dirX * step;
+        let ny = pos.y + dirY * step;
+        if (nx < MARGIN) { nx = MARGIN; dirX = Math.abs(dirX); flipTo(dirX); }
+        if (nx > window.innerWidth - 100 - MARGIN) { nx = window.innerWidth - 100 - MARGIN; dirX = -Math.abs(dirX); flipTo(dirX); }
+        if (ny < MARGIN) { ny = MARGIN; dirY = Math.abs(dirY); }
+        if (ny > window.innerHeight - 100 - MARGIN) { ny = window.innerHeight - 100 - MARGIN; dirY = -Math.abs(dirY); }
+        setPos(nx, ny);
+      }
+    }
+
+    animId = requestAnimationFrame(loop);
+  }
+
+  // ====== Drag handling ======
+  let dragStartX, dragStartY, petStartX, petStartY, totalDragDist;
+
+  function onStart(e) {
+    e.preventDefault();
+    touch();
+    const pt = e.touches ? e.touches[0] : e;
+    dragStartX = pt.clientX; dragStartY = pt.clientY;
+    const pos = getPos();
+    petStartX = pos.x; petStartY = pos.y;
+    totalDragDist = 0;
+    state = 'dragging';
+    container.classList.add('dragging');
+    setGif('eating.gif');
+    img.style.transform = 'scaleX(1)';
+  }
+
+  function onMove(e) {
+    if (state !== 'dragging') return;
+    const pt = e.touches ? e.touches[0] : e;
+    totalDragDist = Math.hypot(pt.clientX - dragStartX, pt.clientY - dragStartY);
+    setPos(petStartX + pt.clientX - dragStartX, petStartY + pt.clientY - dragStartY);
+  }
+
+  function onEnd() {
+    if (state !== 'dragging') return;
+    const wasDrag = totalDragDist >= DRAG_THRESHOLD;
+    container.classList.remove('dragging');
+    lastTime = performance.now();
+
+    if (!wasDrag) {
+      // Click → toggle chat
+      state = 'idle';
+      stateTimer = IDLE_MIN + Math.random() * (IDLE_MAX - IDLE_MIN);
+      setGif('idle.gif');
+      toggleChat();
+    } else {
+      // Drag → reaction
+      state = 'reacting';
+      stateTimer = REACT_DURATION;
+      setGif('talk.gif');
+      img.style.transform = 'scaleX(1)';
+      savedBubbleIdx = bIdx;
+      showBubble('嘿！别拽我~');
+    }
+  }
+
+  container.addEventListener('mousedown', onStart);
+  container.addEventListener('touchstart', onStart, {passive: false});
+  document.addEventListener('mousemove', onMove);
+  document.addEventListener('touchmove', onMove, {passive: false});
+  document.addEventListener('mouseup', onEnd);
+  document.addEventListener('touchend', onEnd);
+
+  // ====== Exposed API for chat ======
+  window.petChatOn = function() {
+    touch();
+    state = 'chatting';
+    savedBubbleIdx = bIdx;
+    showBubble('想聊什么？');
+  };
+  window.petChatOff = function() {
+    state = 'idle';
+    stateTimer = IDLE_MIN + Math.random() * (IDLE_MAX - IDLE_MIN);
+    lastInteraction = performance.now();
+    setGif('idle.gif');
+    nextBubble();
+  };
+  window.petSending = function() {
+    touch();
+    if (state === 'chatting') {
+      setGif('talk.gif');
+    }
+  };
+
+  // Start
+  stateTimer = 500;
+  lastTime = performance.now();
+  lastInteraction = performance.now();
+  animId = requestAnimationFrame(loop);
+})();
+
+// ================================================================
+//  5. Speech bubbles
+// ================================================================
+const bubbles = [
+  '我是菲比啾比~',
+  '在偷看主人主页...',
+  '他有 4 个上线项目哦',
+  'Greenly 是他最强的作品',
+  '点我聊天呀漂泊者！',
+  '主人GitHub: Zzm-Q',
+  'AI Agent 桌面助手！'
+];
+let bIdx = 0;
+const bubbleEl = document.getElementById('petBubble');
+function nextBubble() {
+  bubbleEl.textContent = bubbles[bIdx];
+  bubbleEl.style.animation = 'none';
+  bubbleEl.offsetHeight;
+  bubbleEl.style.animation = 'bubbleFloat 8s infinite';
+  bIdx = (bIdx + 1) % bubbles.length;
+}
+nextBubble();
+setInterval(nextBubble, 8000);
+
+// ================================================================
+//  6. Guestbook
+// ================================================================
+(async function loadMessages() {
+  const list = document.getElementById('guestbookList');
+  try {
+    const resp = await fetch('/api/guestbook');
+    const messages = await resp.json();
+    if (!messages.length) {
+      list.innerHTML = '<div class="guestbook-empty">还没有留言，来做第一个留声的人吧</div>';
+      return;
+    }
+    list.innerHTML = messages.map(m => `
+      <div class="guestbook-item">
+        <div class="gb-header"><span class="gb-name">${escapeHtml(m.name)}</span><span class="gb-time">${escapeHtml(m.time)}</span></div>
+        <div class="gb-content">${escapeHtml(m.content)}</div>
+      </div>
+    `).join('');
+  } catch(e) {
+    list.innerHTML = '<div class="guestbook-empty">留言加载失败，请刷新重试</div>';
+  }
+})();
+
+document.getElementById('guestbookForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const form = e.target;
+  const btn = form.querySelector('button');
+  const name = form.name.value.trim() || '匿名';
+  const content = form.content.value.trim();
+  if (!content) return;
+
+  btn.disabled = true;
+  btn.textContent = '发送中...';
+
+  try {
+    const resp = await fetch('/api/guestbook', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({name, content})
+    });
+    if (!resp.ok) throw new Error('fail');
+    form.reset();
+    // Reload messages
+    const listResp = await fetch('/api/guestbook');
+    const messages = await listResp.json();
+    const list = document.getElementById('guestbookList');
+    list.innerHTML = messages.map(m => `
+      <div class="guestbook-item">
+        <div class="gb-header"><span class="gb-name">${escapeHtml(m.name)}</span><span class="gb-time">${escapeHtml(m.time)}</span></div>
+        <div class="gb-content">${escapeHtml(m.content)}</div>
+      </div>
+    `).join('');
+    list.firstElementChild?.scrollIntoView({ behavior: 'smooth' });
+  } catch(err) {
+    alert('发送失败，请稍后再试');
+  }
+  btn.disabled = false;
+  btn.textContent = '发送留言';
+});
+
+// ================================================================
+//  7. Chat — streaming + session memory + quick replies
+// ================================================================
+const sessionId = localStorage.getItem('feibi_sid') ||
+  's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+localStorage.setItem('feibi_sid', sessionId);
+
+function toggleChat() {
+  const panel = document.getElementById('chatPanel');
+  panel.classList.toggle('open');
+  if (panel.classList.contains('open')) {
+    if (window.petChatOn) petChatOn();
+  } else {
+    if (window.petChatOff) petChatOff();
+  }
+}
+
+function sendQuick(text) {
+  document.getElementById('input').value = text;
+  send();
+}
+
+async function send() {
+  const input = document.getElementById('input');
+  const btn = document.getElementById('sendBtn');
+  const msg = input.value.trim();
+  if (!msg) return;
+
+  const msgs = document.getElementById('messages');
+  const qr = document.getElementById('quickReplies');
+
+  // User bubble
+  msgs.innerHTML += `<div class="msg user">${escapeHtml(msg)}</div>`;
+  input.value = '';
+  btn.disabled = true;
+  qr.style.display = 'none';
+  if (window.petSending) petSending();
+  msgs.scrollTop = msgs.scrollHeight;
+
+  // Thinking indicator
+  const thinkingDiv = document.createElement('div');
+  thinkingDiv.className = 'think-block';
+  thinkingDiv.innerHTML = '<div class="think-step thought">菲比思考中...</div>';
+  msgs.appendChild(thinkingDiv);
+  msgs.scrollTop = msgs.scrollHeight;
+
+  // Think block for ReAct steps (replaces thinking indicator)
+  const thinkBlock = document.createElement('div');
+  thinkBlock.className = 'think-block';
+  let firstEvent = true;
+
+  // Agent bubble for final answer
+  let agentDiv = null;
+
+  try {
+    const resp = await fetch('/api/chat/stream', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: msg, session_id: sessionId })
+    });
+
+    const reader = resp.body.getReader();
+    const decoder = new TextDecoder();
+    let buf = '';
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buf += decoder.decode(value, { stream: true });
+      const lines = buf.split('\n');
+      buf = lines.pop() || '';
+      for (const line of lines) {
+        if (!line.startsWith('data: ')) continue;
+        try {
+          const d = JSON.parse(line.slice(6));
+          // Replace thinking indicator with real think block on first event
+          if (firstEvent && (d.type === 'thought' || d.type === 'action' || d.type === 'observation' || d.type === 'final')) {
+            firstEvent = false;
+            thinkingDiv.remove();
+            msgs.appendChild(thinkBlock);
+          }
+
+          if (d.type === 'thought') {
+            thinkBlock.innerHTML +=
+              `<div class="think-step thought">${escapeHtml(d.text).slice(0, 300)}</div>`;
+          } else if (d.type === 'action') {
+            thinkBlock.innerHTML +=
+              `<div class="think-step action">调用 <code>${escapeHtml(d.tool)}(${escapeHtml(d.arg).slice(0, 120)})</code></div>`;
+          } else if (d.type === 'observation') {
+            const id = 'obs' + Date.now();
+            thinkBlock.innerHTML +=
+              `<div class="think-step observation" id="${id}" onclick="this.classList.toggle('open')">
+                <span class="obs-label">查看搜索结果...</span>
+                <div class="obs-body">${escapeHtml(d.text)}</div>
+              </div>`;
+          } else if (d.type === 'final') {
+            if (firstEvent) { firstEvent = false; thinkingDiv.remove(); }
+            if (!thinkBlock.innerHTML.trim()) thinkBlock.remove();
+            // Replace existing agent bubble instead of appending duplicate
+            if (!agentDiv) {
+              agentDiv = document.createElement('div');
+              agentDiv.className = 'msg agent';
+              msgs.appendChild(agentDiv);
+            }
+            agentDiv.innerHTML = renderMd(d.text);
+          } else if (d.type === 'done') {
+            if (firstEvent) { firstEvent = false; thinkingDiv.remove(); }
+            if (!agentDiv) {
+              agentDiv = document.createElement('div');
+              agentDiv.className = 'msg agent';
+              agentDiv.textContent = '...';
+              msgs.appendChild(agentDiv);
+            }
+            showQuickReplies();
+          } else if (d.type === 'error') {
+            thinkingDiv.remove(); thinkBlock.remove();
+            msgs.innerHTML += `<div class="msg agent">抱歉，出了点问题...</div>`;
+          }
+        } catch {}
+      }
+    }
+  } catch (e) {
+    thinkingDiv.remove(); thinkBlock.remove();
+    msgs.innerHTML += `<div class="msg agent">抱歉，连接失败了</div>`;
+  }
+
+  btn.disabled = false;
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function showQuickReplies() {
+  const qr = document.getElementById('quickReplies');
+  const sets = [
+    ['介绍一下主人的项目', '他会什么技术？', 'Greenly 有什么功能？'],
+    ['Z-Agent 是什么？', '主人用什么AI工具？', '他怎么部署项目的？'],
+    ['他的联系方式？', '说说他的后端经验', '他有GitHub吗？'],
+    ['帮我查一下Spring Boot最新版本', '搜一下AI Agent发展趋势', 'React 19 有什么新特性'],
+  ];
+  const replies = sets[Math.floor(Math.random() * sets.length)];
+  qr.innerHTML = replies.map(t =>
+    `<button onclick="sendQuick('${t.replace(/'/g, "\\'")}')">${t}</button>`
+  ).join('');
+  qr.style.display = 'flex';
+}
+
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+function renderMd(text) {
+  // Simple markdown → HTML: **bold**, `code`, [link](url), \n → <br>
+  let html = escapeHtml(text);
+  // Bold
+  html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  // Inline code
+  html = html.replace(/`([^`]+)`/g, '<code style="background:#f0f0f0;padding:1px 5px;border-radius:3px;font-size:0.92em">$1</code>');
+  // Links [text](url)
+  html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" style="color:inherit;text-decoration:underline">$1</a>');
+  // Newlines
+  html = html.replace(/\n/g, '<br>');
+  return html;
+}
+</script>
+</body>
+</html>

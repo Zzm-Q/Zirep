@@ -1,0 +1,9 @@
+{
+    "default_base_url": "https://api.openai.com/v1",
+    "default_model": "gpt-4o-mini",
+    "temperature": 0.3,
+    "timeout": 300,
+    "max_retries": 2,
+    "output_dir": "output",
+    "file_prefix": "generated"
+}
