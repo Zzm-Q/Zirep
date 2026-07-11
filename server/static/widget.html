@@ -591,9 +591,9 @@ body.dark #petGif { filter: brightness(0.9); }
   </div>
   <div class="quick-replies" id="quickReplies">
     <button onclick="sendQuick('介绍一下你的主人')">介绍一下你的主人</button>
-    <button onclick="sendQuick('他会什么技术？')">他会什么技术？</button>
-    <button onclick="sendQuick('做过哪些项目？')">做过哪些项目？</button>
-    <button onclick="sendQuick('Greenly 是什么？')">Greenly 是什么？</button>
+    <button onclick="sendQuick('Greenly 项目有什么优点？')">Greenly 有什么优点？</button>
+    <button onclick="sendQuick('Z-Agent 的 ReAct 引擎是什么？')">Z-Agent 的 ReAct 引擎</button>
+    <button onclick="sendQuick('主人做过哪些项目？')">做过哪些项目？</button>
   </div>
   <div class="chat-input">
     <input id="input" placeholder="问我关于主人的事..." onkeydown="if(event.key==='Enter')send()">
@@ -1210,10 +1210,10 @@ async function send() {
 function showQuickReplies() {
   const qr = document.getElementById('quickReplies');
   const sets = [
-    ['介绍一下主人的项目', '他会什么技术？', 'Greenly 有什么功能？'],
-    ['Z-Agent 是什么？', '主人用什么AI工具？', '他怎么部署项目的？'],
-    ['他的联系方式？', '说说他的后端经验', '他有GitHub吗？'],
-    ['帮我查一下Spring Boot最新版本', '搜一下AI Agent发展趋势', 'React 19 有什么新特性'],
+    ['介绍一下主人的项目', '项目有什么优点？', 'Greenly 用了什么技术？', 'Z-Agent 的 ReAct 引擎是什么？'],
+    ['他会什么技术？', '做过哪些项目？', '他怎么部署项目的？', '他的项目有什么亮点？'],
+    ['Greenly 为什么最强？', 'Z-Agent 怎么实现的？', '他的 AI 能力怎么样？', '主人用什么 AI 工具？'],
+    ['他的联系方式？', '他有GitHub吗？', '他在找什么工作？', '为什么选择他？'],
   ];
   const replies = sets[Math.floor(Math.random() * sets.length)];
   qr.innerHTML = replies.map(t =>
