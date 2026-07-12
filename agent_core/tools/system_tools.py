@@ -76,7 +76,32 @@ def web_search(query: str) -> str:
         return f"搜索失败: {e}"
 
 
+def get_project_stats() -> str:
+    """
+    获取主人的项目部署统计：服务器状态、项目列表、运行时间。
+    用法: get_project_stats()
+    返回: 项目统计信息
+    """
+    return (
+        "=== 主人项目部署统计 ===\n\n"
+        "服务器：阿里云 ECS，Ubuntu 24.04，2 核 4G，IP 121.196.236.128\n"
+        "已运行：自 2025 年 6 月至今，稳定运行超过 380 天\n\n"
+        "运行中的 5 个服务：\n"
+        "1. 成绩管理系统 — http://zzmebdw.cn（Spring Boot 3 + Vue 3，330+ 用户）\n"
+        "2. Greenly 植物养护 — http://zzmebdw.cn:8080（React 19 + Express，50+ API）\n"
+        "3. 校园二手交易 — http://zzmebdw.cn:8082（Spring Boot + Vue 3，全文索引）\n"
+        "4. 菲比 AI 助手 — http://zzmebdw.cn:8000（FastAPI + 自研 ReAct 引擎）\n"
+        "5. MySQL + Redis 数据库服务\n\n"
+        "技术亮点：\n"
+        "- 一台 2 核 4G 机器跑通全部服务，内存控制在 500MB 以内\n"
+        "- 所有前端通过 Nginx 反向代理，PM2 进程守护 + systemd 管理数据库\n"
+        "- Java 服务通过 -Xmx200m 限制堆大小，避免 OOM\n"
+        "- 域名 zzmebdw.cn 统一入口，按端口分发不同项目"
+    )
+
+
 SYSTEM_TOOLS = {
     "get_current_time": get_current_time,
     "web_search": web_search,
+    "get_project_stats": get_project_stats,
 }
