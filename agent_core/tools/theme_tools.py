@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import os
 import json
-import re
+from pathlib import Path
 from collections import Counter
 
 import requests
@@ -11,13 +11,30 @@ import requests
 
 # ── 图片生成 ────────────────────────────────────────────────────
 
+def _get_api_key() -> str:
+    """获取 API Key，优先环境变量，其次 .env 文件。"""
+    key = os.environ.get("DASHSCOPE_API_KEY", "")
+    if key:
+        return key
+    # Fallback: read from .env file
+    env_path = Path(__file__).resolve().parent.parent.parent / ".env"
+    if env_path.exists():
+        try:
+            for line in env_path.read_text().splitlines():
+                if line.startswith("DASHSCOPE_API_KEY="):
+                    return line.split("=", 1)[1].strip()
+        except Exception:
+            pass
+    return ""
+
+
 def generate_image(prompt: str) -> str:
     """
     调用 AI 生成图片（通义万相）。输入描述文本，返回图片 URL。
     用法: generate_image("赛博朋克风格的抽象纹理，深紫色和霓虹蓝色调")
     返回: 图片 URL 或错误信息
     """
-    api_key = os.environ.get("DASHSCOPE_API_KEY", "")
+    api_key = _get_api_key()
     if not api_key:
         return "图片生成功能未配置 API Key。"
 

@@ -227,6 +227,24 @@ footer { text-align: center; padding: 28px 24px; color: #bbb; font-size: 12px; b
 #petContainer.dragging { cursor: grabbing; }
 #petGif { width: 100px; height: 100px; border-radius: 12px; pointer-events: none; image-rendering: auto; }
 
+/* Floating generated images beside pet */
+.pet-images { position: absolute; pointer-events: none; z-index: -1; }
+.pet-floating-img {
+  position: absolute; width: 60px; height: 60px; border-radius: 12px;
+  object-fit: cover; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  animation: floatAround 4s ease-in-out infinite;
+  opacity: 0.85; transition: opacity 0.5s;
+}
+.pet-floating-img:nth-child(1) { top: -30px; left: -50px; animation-delay: 0s; }
+.pet-floating-img:nth-child(2) { top: 20px; left: 70px; animation-delay: -1.3s; }
+.pet-floating-img:nth-child(3) { top: 50px; left: -40px; animation-delay: -2.6s; }
+.pet-floating-img:nth-child(4) { top: -20px; left: 60px; animation-delay: -3.9s; }
+@keyframes floatAround {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-8px) rotate(2deg); }
+  75% { transform: translateY(4px) rotate(-2deg); }
+}
+
 .pet-bubble {
   position: absolute; top: -42px; left: 50%; transform: translateX(-50%);
   background: #111; color: #fff; padding: 6px 14px;
@@ -611,6 +629,7 @@ body.dark #petGif { filter: brightness(0.9); }
 <!-- Feibi Pet -->
 <div id="petContainer">
   <div class="pet-bubble" id="petBubble">我是菲比啾比~</div>
+  <div class="pet-images" id="petImages"></div>
   <img id="petGif" src="assets/gifs/idle.gif" alt="菲比" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2240%22 r=%2225%22 fill=%22%23111%22/%3E%3Cellipse cx=%2250%22 cy=%2285%22 rx=%2235%22 ry=%2215%22 fill=%22%23ccc%22/%3E%3C/svg%3E'">
 </div>
 
@@ -1112,7 +1131,29 @@ document.getElementById('guestbookForm').addEventListener('submit', async functi
 });
 
 // ================================================================
-//  6b. Theme switching
+//  6b. Floating images beside pet
+// ================================================================
+let _petImages = [];
+
+function addPetImage(url) {
+  if (_petImages.includes(url) || _petImages.length >= 4) return;
+  _petImages.push(url);
+  const container = document.getElementById('petImages');
+  const img = document.createElement('img');
+  img.className = 'pet-floating-img';
+  img.src = url;
+  img.title = '点击菲比查看大图';
+  img.onclick = (e) => { e.stopPropagation(); window.open(url, '_blank'); };
+  container.appendChild(img);
+  // Remove oldest if > 4
+  if (_petImages.length > 4) {
+    const old = _petImages.shift();
+    container.firstElementChild?.remove();
+  }
+}
+
+// ================================================================
+//  6c. Theme switching
 // ================================================================
 let _defaultThemeCss = '';
 
@@ -1251,6 +1292,13 @@ async function send() {
             thinkBlock.innerHTML +=
               `<div class="think-step action">调用 <code>${escapeHtml(d.tool)}(${escapeHtml(d.arg).slice(0, 120)})</code></div>`;
           } else if (d.type === 'observation') {
+            // Check for generated image URLs → add to avatar carousel
+            const imgMatch = d.text.match(/图片已生成:\s*(https?:\/\/\S+)/i);
+            if (imgMatch) {
+              addPetImage(imgMatch[1]);
+              thinkBlock.innerHTML +=
+                `<div class="think-step observation">图片已加入头像轮播（点击头像切换）</div>`;
+            }
             // Check if this is a theme JSON → auto-apply
             let themeApplied = false;
             try {
