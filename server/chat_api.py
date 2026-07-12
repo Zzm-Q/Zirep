@@ -11,7 +11,8 @@ from pydantic import BaseModel
 
 from agent_core.brain import LLMClient
 from agent_core.agent import Agent
-from agent_core.tools.system_tools import get_current_time
+from agent_core.tools.system_tools import get_current_time, get_project_stats
+from agent_core.tools.theme_tools import THEME_TOOLS
 from knowledge.loader import build_context
 from knowledge.rag import build_context as build_rag_context, build_index as build_rag_index
 
@@ -20,7 +21,9 @@ API_CONFIG_PATH = Path(__file__).resolve().parent.parent / "config" / "api.json"
 
 CHAT_TOOLS = {
     "get_current_time": get_current_time,
+    "get_project_stats": get_project_stats,
 }
+CHAT_TOOLS.update(THEME_TOOLS)  # generate_image / generate_theme（出错不影响核心功能）
 
 sessions: dict[str, list[dict]] = {}
 MAX_HISTORY = 20
