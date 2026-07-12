@@ -13,15 +13,16 @@ import requests
 
 def _get_api_key() -> str:
     """获取 API Key，优先环境变量，其次 .env 文件。"""
-    key = os.environ.get("DASHSCOPE_API_KEY", "")
-    if key:
-        return key
-    # Fallback: read from .env file
+    for env_name in ("SILICONFLOW_API_KEY", "DASHSCOPE_API_KEY"):
+        key = os.environ.get(env_name, "")
+        if key:
+            return key
     env_path = Path(__file__).resolve().parent.parent.parent / ".env"
     if env_path.exists():
         try:
             for line in env_path.read_text().splitlines():
-                if line.startswith("DASHSCOPE_API_KEY="):
+                line = line.strip()
+                if line.startswith("SILICONFLOW_API_KEY=") or line.startswith("DASHSCOPE_API_KEY="):
                     return line.split("=", 1)[1].strip()
         except Exception:
             pass
@@ -30,7 +31,7 @@ def _get_api_key() -> str:
 
 def generate_image(prompt: str) -> str:
     """
-    调用 AI 生成图片（通义万相）。输入描述文本，返回图片 URL。
+    调用 AI 生成图片（硅基流动 SiliconFlow）。输入描述文本，返回图片 URL。
     用法: generate_image("赛博朋克风格的抽象纹理，深紫色和霓虹蓝色调")
     返回: 图片 URL 或错误信息
     """
@@ -39,20 +40,28 @@ def generate_image(prompt: str) -> str:
         return "图片生成功能未配置 API Key。"
 
     try:
-        import dashscope
-        from dashscope import ImageSynthesis
-
-        rsp = ImageSynthesis.call(
-            model="wanx2.0-t2i-turbo",
-            api_key=api_key,
-            prompt=prompt[:200],
-            n=1,
-            size="1024*1024",
+        # SiliconFlow OpenAI-compatible image generation
+        resp = requests.post(
+            "https://api.siliconflow.cn/v1/images/generations",
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
+            },
+            json={
+                "model": "Tongyi-MAI/Z-Image-Turbo",
+                "prompt": prompt[:500],
+                "n": 1,
+                "size": "1024x1024",
+            },
+            timeout=60,
         )
-        if rsp.status_code == 200 and rsp.output and rsp.output.results:
-            url = rsp.output.results[0].url
-            return f"图片已生成: {url}"
-        return f"图片生成失败: {rsp.message}"
+        if resp.status_code == 200:
+            data = resp.json()
+            if data.get("data") and len(data["data"]) > 0:
+                url = data["data"][0].get("url", "")
+                if url:
+                    return f"图片已生成: {url}"
+        return f"图片生成失败: {resp.text[:200]}"
     except Exception as e:
         return f"图片生成异常: {e}"
 
