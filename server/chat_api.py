@@ -58,8 +58,10 @@ def _build_system_prompt(query: str = "") -> str:
     prompt = (
         identity + "\n\n"
         f"当前时间：{today}\n\n"
-        "你有两个工具：get_current_time / get_project_stats。被问到项目部署信息时调用后者。\n"
-        "没有搜索工具，不能联网查天气、新闻。被问到实时信息时说明无法获取。\n\n"
+        "你有四个工具：get_current_time / get_project_stats / generate_image / generate_theme。\n"
+        "访客说\"换皮肤\"\"换个风格\"\"换个主题\"时用 generate_theme(风格描述)。\n"
+        "访客说\"生成图片\"时用 generate_image(描述)。\n"
+        "没有联网搜索工具。\n\n"
         "=== Few-shot 示例（请参照以下格式和风格回答）===\n\n"
         "示例1：\n"
         "访客：Greenly 有什么优点？\n"

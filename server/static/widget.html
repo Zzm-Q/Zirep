@@ -11,14 +11,29 @@
 <meta property="og:url" content="http://121.196.236.128">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='12' r='8' fill='%23111'/%3E%3Cellipse cx='16' cy='28' rx='12' ry='5' fill='%23111'/%3E%3C/svg%3E">
 <style>
+/* ====== CSS Theme Variables ====== */
+:root {
+  --bg-primary: #f8f8f8;
+  --bg-card: #ffffff;
+  --bg-section: #faf8f6;
+  --text-primary: #1a1a1a;
+  --text-secondary: #666666;
+  --border-color: #e8e5e0;
+  --accent: #111111;
+  --bg-image: none;
+  --bg-gradient: linear-gradient(180deg, #f8f8f8 0%, #f0efed 50%, #eae8e5 100%);
+}
+
 /* ====== Reset & Base ====== */
 * { margin:0; padding:0; box-sizing:border-box; }
 html { scroll-behavior: smooth; }
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", "PingFang SC", sans-serif;
-  background: linear-gradient(180deg, #f8f8f8 0%, #f0efed 50%, #eae8e5 100%);
-  color: #1a1a1a; min-height: 100vh; line-height: 1.7;
+  background: var(--bg-image), var(--bg-gradient);
+  background-size: cover; background-position: center; background-attachment: fixed;
+  color: var(--text-primary); min-height: 100vh; line-height: 1.7;
   -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  transition: background 0.8s ease, color 0.8s ease;
 }
 
 /* ====== Particles Canvas ====== */
@@ -315,6 +330,19 @@ footer { text-align: center; padding: 28px 24px; color: #bbb; font-size: 12px; b
   content: '|'; display: inline; animation: blink 0.8s infinite; color: #111; margin-left: 1px;
 }
 
+/* Theme toast */
+#themeToast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 10000;
+  background: #111; color: #fff; padding: 10px 24px; border-radius: 24px; font-size: 14px;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  display: flex; align-items: center; gap: 10px; white-space: nowrap;
+}
+#themeToast.show { opacity: 1; }
+#themeToast button {
+  background: #fff; color: #111; border: none; padding: 4px 14px; border-radius: 14px;
+  font-size: 12px; cursor: pointer; font-weight: 600;
+}
+
 /* ====== Responsive ====== */
 @media (max-width: 768px) {
   nav { padding: 0 12px; height: 48px; }
@@ -573,6 +601,12 @@ body.dark #petGif { filter: brightness(0.9); }
   </div>
   © 2026 周智明 · 用热爱和 AI 构建
 </footer>
+
+<!-- Theme Toast -->
+<div id="themeToast">
+  <span id="themeToastMsg"></span>
+  <button onclick="resetTheme()">还原</button>
+</div>
 
 <!-- Feibi Pet -->
 <div id="petContainer">
@@ -1078,6 +1112,57 @@ document.getElementById('guestbookForm').addEventListener('submit', async functi
 });
 
 // ================================================================
+//  6b. Theme switching
+// ================================================================
+let _defaultThemeCss = '';
+
+function applyTheme(data) {
+  try {
+    const theme = typeof data === 'string' ? JSON.parse(data) : data;
+    if (!theme.css) return false;
+    const css = theme.css;
+    // Save original if not saved yet
+    if (!_defaultThemeCss) {
+      _defaultThemeCss = document.documentElement.style.cssText;
+    }
+    const bg = theme.background || '';
+    document.documentElement.style.setProperty('--bg-primary', css.bodyBg);
+    document.documentElement.style.setProperty('--bg-card', css.cardBg);
+    document.documentElement.style.setProperty('--accent', css.accent);
+    document.documentElement.style.setProperty('--text-primary', css.textPrimary);
+    document.documentElement.style.setProperty('--bg-gradient', 'none');
+    document.documentElement.style.setProperty('--bg-image', bg ? `url(${bg})` : 'none');
+    document.body.style.background = bg
+      ? `url(${bg}) center/cover fixed, ${css.bodyBg}`
+      : css.bodyBg;
+    // Toast
+    const toast = document.getElementById('themeToast');
+    document.getElementById('themeToastMsg').textContent =
+      '已切换至「' + (theme.style || '新主题') + '」';
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 5000);
+    return true;
+  } catch (e) {
+    console.error('applyTheme error', e);
+    return false;
+  }
+}
+
+function resetTheme() {
+  if (_defaultThemeCss) {
+    document.documentElement.style.cssText = _defaultThemeCss;
+    document.body.style.background = '';
+  }
+  const dark = document.body.classList.contains('dark');
+  document.documentElement.style.setProperty('--bg-image', 'none');
+  document.documentElement.style.setProperty('--bg-gradient',
+    dark ? 'linear-gradient(180deg, #1a1a1a 0%, #1e1e1e 50%, #222 100%)'
+         : 'linear-gradient(180deg, #f8f8f8 0%, #f0efed 50%, #eae8e5 100%)');
+  _defaultThemeCss = '';
+  document.getElementById('themeToast').classList.remove('show');
+}
+
+// ================================================================
 //  7. Chat — streaming + session memory + quick replies
 // ================================================================
 const sessionId = localStorage.getItem('feibi_sid') ||
@@ -1166,11 +1251,21 @@ async function send() {
             thinkBlock.innerHTML +=
               `<div class="think-step action">调用 <code>${escapeHtml(d.tool)}(${escapeHtml(d.arg).slice(0, 120)})</code></div>`;
           } else if (d.type === 'observation') {
+            // Check if this is a theme JSON → auto-apply
+            let themeApplied = false;
+            try {
+              const parsed = JSON.parse(d.text);
+              if (parsed.css && parsed.style) {
+                applyTheme(parsed);
+                themeApplied = true;
+              }
+            } catch (_) {}
             const id = 'obs' + Date.now();
+            const label = themeApplied ? '主题数据（已自动应用）' : '查看结果...';
             thinkBlock.innerHTML +=
               `<div class="think-step observation" id="${id}" onclick="this.classList.toggle('open')">
-                <span class="obs-label">查看搜索结果...</span>
-                <div class="obs-body">${escapeHtml(d.text)}</div>
+                <span class="obs-label">${label}</span>
+                <div class="obs-body">${escapeHtml(d.text).slice(0, 800)}</div>
               </div>`;
           } else if (d.type === 'final') {
             if (firstEvent) { firstEvent = false; thinkingDiv.remove(); }
